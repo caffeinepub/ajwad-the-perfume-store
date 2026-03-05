@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ──────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Tokens ──────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Light eCommerce theme — clean white + warm gold */
+    --background: 0.98 0.005 75;
+    --foreground: 0.18 0.02 60;
+
+    --card: 1.0 0 0;
+    --card-foreground: 0.18 0.02 60;
+
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.18 0.02 60;
+
+    /* Warm amber/gold primary */
+    --primary: 0.62 0.12 75;
+    --primary-foreground: 1.0 0 0;
+
+    --secondary: 0.95 0.02 75;
+    --secondary-foreground: 0.30 0.04 60;
+
+    --muted: 0.95 0.01 75;
+    --muted-foreground: 0.50 0.03 60;
+
+    /* Gold accent */
+    --accent: 0.78 0.115 80;
+    --accent-foreground: 0.12 0.008 60;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.90 0.02 75;
+    --input: 0.92 0.015 75;
+    --ring: 0.62 0.12 75;
+
+    /* Gold shimmer custom tokens */
+    --gold: 0.78 0.115 80;
+    --gold-light: 0.88 0.09 82;
+    --gold-dim: 0.58 0.08 78;
+    --obsidian: 0.10 0.006 60;
+    --surface: 0.97 0.006 75;
+
+    --chart-1: 0.78 0.115 80;
+    --chart-2: 0.62 0.12 75;
+    --chart-3: 0.55 0.15 145;
+    --chart-4: 0.60 0.18 230;
+    --chart-5: 0.62 0.20 25;
+
+    --sidebar: 0.99 0.003 75;
+    --sidebar-foreground: 0.18 0.02 60;
+    --sidebar-primary: 0.62 0.12 75;
+    --sidebar-primary-foreground: 1.0 0 0;
+    --sidebar-accent: 0.95 0.02 75;
+    --sidebar-accent-foreground: 0.30 0.04 60;
+    --sidebar-border: 0.90 0.02 75;
+    --sidebar-ring: 0.62 0.12 75;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Cabinet Grotesk", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ─── Utilities ────────────────────────────────────────────────── */
+@layer utilities {
+  .font-display {
+    font-family: "Fraunces", Georgia, serif;
+  }
+
+  .font-serif-alt {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+
+  .font-sans-brand {
+    font-family: "Cabinet Grotesk", ui-sans-serif, sans-serif;
+  }
+
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+
+  .text-gold-light {
+    color: oklch(var(--gold-light));
+  }
+
+  .text-gold-dim {
+    color: oklch(var(--gold-dim));
+  }
+
+  .bg-obsidian {
+    background-color: oklch(var(--obsidian));
+  }
+
+  .bg-surface {
+    background-color: oklch(var(--surface));
+  }
+
+  .border-gold {
+    border-color: oklch(var(--gold));
+  }
+
+  .border-gold-dim {
+    border-color: oklch(var(--gold-dim) / 0.35);
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: oklch(0.95 0.01 75);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.78 0.08 75);
+    border-radius: 999px;
+  }
+
+  /* Gold divider */
+  .gold-divider {
+    height: 2px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      oklch(0.78 0.115 80 / 0.6) 30%,
+      oklch(0.78 0.115 80) 50%,
+      oklch(0.78 0.115 80 / 0.6) 70%,
+      transparent
+    );
+  }
+
+  /* Line clamp utilities */
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  /* Photo card */
+  .photo-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    aspect-ratio: 4/5;
+    cursor: pointer;
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .photo-card:hover img {
+    transform: scale(1.06);
+  }
+}
